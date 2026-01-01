@@ -27,8 +27,6 @@ I'm a final year **Informatics Engineering** student at Trunojoyo University, pa
 **Languages & Frameworks**
 ```
 Python  ████████████████████ 90%
-SQL     ████████████████░░░░ 80%
-Django  ███████████████░░░░░ 75%
 PHP     ████████████████████ 90%
 ```
 
