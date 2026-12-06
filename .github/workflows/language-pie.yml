@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/languages-pie.svg
+          git add assets/languages-pie.svg assets/languages-commit-pie.svg
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

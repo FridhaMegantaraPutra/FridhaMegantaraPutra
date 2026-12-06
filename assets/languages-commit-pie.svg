@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="230" viewBox="0 0 500 230" role="img" aria-label="Top Languages by Commit">
+<style>.t{fill:#70a5fd;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:18px;font-weight:700}.s{fill:#9aa5ce;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:11px}.l{fill:#c0caf5;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:11.5px}.c{fill:#c0caf5;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700}.cs{fill:#9aa5ce;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:10px}</style>
+<rect x="1" y="1" width="498" height="228" rx="10" fill="#1a1b26"/>
+<text class="t" x="24" y="34">Top Languages by Commit</text>
+<text class="s" x="24" y="52">794 commits · by primary language</text>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#24283b" stroke-width="22"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3572A5" stroke-width="22" stroke-dasharray="108.159 212.283" stroke-dashoffset="-0.000" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3178c6" stroke-width="22" stroke-dasharray="54.887 265.556" stroke-dashoffset="-108.159" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f1e05a" stroke-width="22" stroke-dasharray="45.201 275.242" stroke-dashoffset="-163.046" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="37.129 283.313" stroke-dashoffset="-208.247" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#563d7c" stroke-width="22" stroke-dasharray="23.004 297.438" stroke-dashoffset="-245.377" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f7523f" stroke-width="22" stroke-dasharray="16.547 303.896" stroke-dashoffset="-268.381" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#DA5B0B" stroke-width="22" stroke-dasharray="14.125 306.317" stroke-dashoffset="-284.927" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#00ADD8" stroke-width="22" stroke-dasharray="11.300 309.142" stroke-dashoffset="-299.053" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#dea584" stroke-width="22" stroke-dasharray="8.072 312.371" stroke-dashoffset="-310.353" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#4F5D95" stroke-width="22" stroke-dasharray="1.614 318.828" stroke-dashoffset="-318.425" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#36BCF7" stroke-width="22" stroke-dasharray="0.404 320.039" stroke-dashoffset="-320.039" transform="rotate(-90 112 142.0)"/>
+<text class="c" x="112" y="140.0" text-anchor="middle">794</text>
+<text class="cs" x="112" y="156.0" text-anchor="middle">commits</text>
+<rect x="210.0" y="69.0" width="9" height="9" rx="2" fill="#3572A5"/>
+<text class="l" x="224.0" y="78.0">Python <tspan fill="#9aa5ce">34%</tspan></text>
+<rect x="210.0" y="87.0" width="9" height="9" rx="2" fill="#3178c6"/>
+<text class="l" x="224.0" y="96.0">TypeScript <tspan fill="#9aa5ce">17%</tspan></text>
+<rect x="210.0" y="105.0" width="9" height="9" rx="2" fill="#f1e05a"/>
+<text class="l" x="224.0" y="114.0">JavaScript <tspan fill="#9aa5ce">14%</tspan></text>
+<rect x="210.0" y="123.0" width="9" height="9" rx="2" fill="#e34c26"/>
+<text class="l" x="224.0" y="132.0">HTML <tspan fill="#9aa5ce">12%</tspan></text>
+<rect x="210.0" y="141.0" width="9" height="9" rx="2" fill="#563d7c"/>
+<text class="l" x="224.0" y="150.0">CSS <tspan fill="#9aa5ce">7%</tspan></text>
+<rect x="210.0" y="159.0" width="9" height="9" rx="2" fill="#f7523f"/>
+<text class="l" x="224.0" y="168.0">Blade <tspan fill="#9aa5ce">5%</tspan></text>
+<rect x="347.0" y="69.0" width="9" height="9" rx="2" fill="#DA5B0B"/>
+<text class="l" x="361.0" y="78.0">Jupyter Notebook <tspan fill="#9aa5ce">4%</tspan></text>
+<rect x="347.0" y="87.0" width="9" height="9" rx="2" fill="#00ADD8"/>
+<text class="l" x="361.0" y="96.0">Go <tspan fill="#9aa5ce">4%</tspan></text>
+<rect x="347.0" y="105.0" width="9" height="9" rx="2" fill="#dea584"/>
+<text class="l" x="361.0" y="114.0">Rust <tspan fill="#9aa5ce">3%</tspan></text>
+<rect x="347.0" y="123.0" width="9" height="9" rx="2" fill="#4F5D95"/>
+<text class="l" x="361.0" y="132.0">PHP <tspan fill="#9aa5ce">1%</tspan></text>
+<rect x="347.0" y="141.0" width="9" height="9" rx="2" fill="#36BCF7"/>
+<text class="l" x="361.0" y="150.0">Mustache <tspan fill="#9aa5ce">0%</tspan></text>
+</svg>

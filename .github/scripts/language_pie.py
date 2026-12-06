@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""Generate a donut/pie chart (SVG) of languages by repository count.
+"""Generate donut/pie charts (SVG) of languages by repo and by commit.
 
-Read-only against GitHub. Counts primary language across the user's owned,
-non-fork repositories (private included). Unlike the official card, this does
-not cut to the top 5, so smaller languages such as Rust still get a slice.
+Read-only against GitHub. Uses the user's owned, non-fork repositories
+(private included):
+  - by repo   : count of repos per primary language
+  - by commit : authored commits per language (attributed to repo's language)
+
+Unlike the official card, nothing is cut to the top 5, so smaller languages
+such as Rust still get a slice.
 """
 
 import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.environ.get("LANG_PIE_OUT") or os.path.join(ROOT, "assets", "languages-pie.svg")
+OUT_REPO = os.environ.get("LANG_PIE_OUT") or os.path.join(ROOT, "assets", "languages-pie.svg")
+OUT_COMMIT = os.environ.get("LANG_COMMIT_PIE_OUT") or os.path.join(
+    ROOT, "assets", "languages-commit-pie.svg"
+)
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 USERNAME = os.environ.get("GITHUB_USERNAME") or ""
@@ -87,6 +95,13 @@ def request(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def login():
+    global USERNAME
+    if not USERNAME:
+        USERNAME = request(f"{API}/user")["login"]
+    return USERNAME
+
+
 def owned_repos():
     repos = []
     page = 1
@@ -104,6 +119,29 @@ def owned_repos():
     return [r for r in repos if not r.get("fork")]
 
 
+def authored_commits(full_name):
+    total = 0
+    page = 1
+    while True:
+        try:
+            batch = request(
+                f"{API}/repos/{full_name}/commits"
+                f"?author={urllib.parse.quote(USERNAME)}&per_page=100&page={page}"
+            )
+        except urllib.error.HTTPError as err:
+            if err.code in (404, 409, 451):
+                break
+            print(f"warn: commits {full_name}: {err}")
+            break
+        if not isinstance(batch, list) or not batch:
+            break
+        total += len(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return total
+
+
 def color_for(name, index):
     return LANG_COLORS.get(name, FALLBACK[index % len(FALLBACK)])
 
@@ -118,7 +156,7 @@ def esc(text):
     )
 
 
-def render(counts):
+def render(counts, title, unit):
     items = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
     total = sum(counts.values()) or 1
 
@@ -139,7 +177,7 @@ def render(counts):
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="Top languages by repo">',
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}">',
         "<style>"
         ".t{fill:#70a5fd;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;"
         "font-size:18px;font-weight:700}"
@@ -153,8 +191,8 @@ def render(counts):
         "font-size:10px}"
         "</style>",
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="10" fill="#1a1b26"/>',
-        f'<text class="t" x="24" y="34">Top Languages by Repo</text>',
-        f'<text class="s" x="24" y="52">{total} repos · by primary language</text>',
+        f'<text class="t" x="24" y="34">{esc(title)}</text>',
+        f'<text class="s" x="24" y="52">{total} {esc(unit)} · by primary language</text>',
         f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="#24283b" '
         f'stroke-width="{outer - inner}"/>',
     ]
@@ -170,9 +208,10 @@ def render(counts):
         )
         offset += seg
 
-    parts.append(f'<text class="c" x="{cx}" y="{cy - 2}" text-anchor="middle">{total}</text>')
+    center_text = f"{total}" if total < 10000 else f"{total / 1000:.1f}k"
+    parts.append(f'<text class="c" x="{cx}" y="{cy - 2}" text-anchor="middle">{center_text}</text>')
     parts.append(
-        f'<text class="cs" x="{cx}" y="{cy + 14}" text-anchor="middle">repos</text>'
+        f'<text class="cs" x="{cx}" y="{cy + 14}" text-anchor="middle">{esc(unit)}</text>'
     )
 
     legend_x = 210
@@ -194,19 +233,35 @@ def render(counts):
     return "\n".join(parts) + "\n"
 
 
+def write(path, svg):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(svg)
+
+
 def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is required")
-    counts = {}
-    for repo in owned_repos():
+    login()
+    repos = owned_repos()
+
+    repo_counts = {}
+    commit_counts = {}
+    for repo in repos:
         lang = repo.get("language")
-        if lang:
-            counts[lang] = counts.get(lang, 0) + 1
-    svg = render(counts)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as handle:
-        handle.write(svg)
-    print(f"Wrote {OUT} ({len(counts)} languages)")
+        if not lang:
+            continue
+        repo_counts[lang] = repo_counts.get(lang, 0) + 1
+        commits = authored_commits(repo["full_name"])
+        if commits:
+            commit_counts[lang] = commit_counts.get(lang, 0) + commits
+
+    write(OUT_REPO, render(repo_counts, "Top Languages by Repo", "repos"))
+    write(OUT_COMMIT, render(commit_counts, "Top Languages by Commit", "commits"))
+    print(
+        f"Wrote {OUT_REPO} ({len(repo_counts)} languages) and "
+        f"{OUT_COMMIT} ({len(commit_counts)} languages)"
+    )
 
 
 if __name__ == "__main__":

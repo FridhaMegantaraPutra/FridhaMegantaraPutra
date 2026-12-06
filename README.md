@@ -46,7 +46,7 @@ AI/ML Engineer focused on building LLM-powered products, AI agents, and ML servi
 <div align="center">
 
 <img height="180" src="./assets/languages-pie.svg" alt="Top languages by repo" />
-<img height="180" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
+<img height="180" src="./assets/languages-commit-pie.svg" alt="Top languages by commit" />
 
 </div>
 
