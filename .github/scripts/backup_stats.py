@@ -268,17 +268,57 @@ def write_json(path, payload):
         handle.write("\n")
 
 
+def load_existing_owners():
+    """Read previously-backed-up owner files so history is never dropped."""
+    existing = {}
+    for category in ("personal", "organizations", "external"):
+        directory = os.path.join(OUT_DIR, category)
+        if not os.path.isdir(directory):
+            continue
+        for name in os.listdir(directory):
+            if not name.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(directory, name), encoding="utf-8") as handle:
+                    payload = json.load(handle)
+            except (OSError, json.JSONDecodeError):
+                continue
+            owner = (payload.get("owner") or name[:-5]).lower()
+            existing.setdefault(category, {})[owner] = payload
+    return existing
+
+
+def merge_with_history(current, existing):
+    """Union current data with history; keep owners/repos no longer accessible."""
+    merged = {}
+    for category, owners in current.items():
+        merged[category] = {}
+        for owner, repos in owners.items():
+            merged[category][owner] = {"repositories": dict(repos), "archived": False}
+    for category, owners in existing.items():
+        for owner, payload in owners.items():
+            bucket = merged.setdefault(category, {}).setdefault(
+                owner, {"repositories": {}, "archived": True}
+            )
+            for full_name, repo in (payload.get("repositories") or {}).items():
+                bucket["repositories"].setdefault(full_name, repo)
+    return merged
+
+
 def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is required")
     data = collect()
+    merged = merge_with_history(data["grouped"], load_existing_owners())
 
-    for category, owners in data["grouped"].items():
-        for owner, repos in owners.items():
+    for category, owners in merged.items():
+        for owner, bucket in owners.items():
+            repos = bucket["repositories"]
             total = sum(repo[OWNER_TOTAL] for repo in repos.values())
             payload = {
                 "owner": owner,
                 "category": category,
+                "archived": bucket["archived"],
                 "generated_at": data["generated_at"],
                 "total_contributions": total,
                 "repo_count": len(repos),
@@ -291,17 +331,29 @@ def main():
         "generated_at": data["generated_at"],
         "organizations": data["organizations"],
         "yearly_contributions": data["yearly_contributions"],
-        "total_contributions": sum(r[OWNER_TOTAL] for r in data["repositories"].values()),
-        "repo_count": len(data["repositories"]),
+        "total_contributions": sum(
+            repo[OWNER_TOTAL]
+            for owners in merged.values()
+            for bucket in owners.values()
+            for repo in bucket["repositories"].values()
+        ),
+        "repo_count": sum(
+            len(bucket["repositories"])
+            for owners in merged.values()
+            for bucket in owners.values()
+        ),
         "owners": {
             category: {
                 owner: {
-                    "total_contributions": sum(r[OWNER_TOTAL] for r in repos.values()),
-                    "repo_count": len(repos),
+                    "total_contributions": sum(
+                        r[OWNER_TOTAL] for r in bucket["repositories"].values()
+                    ),
+                    "repo_count": len(bucket["repositories"]),
+                    "active": not bucket["archived"],
                 }
-                for owner, repos in owners.items()
+                for owner, bucket in owners.items()
             }
-            for category, owners in data["grouped"].items()
+            for category, owners in merged.items()
         },
     }
     write_json(os.path.join(OUT_DIR, "summary.json"), summary)
