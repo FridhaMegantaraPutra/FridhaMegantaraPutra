@@ -6,11 +6,12 @@
 
 ## ▶ ABOUT
 
-AI/ML Engineer at **PT Mars Bumi Indonesia (Zentara)**. Informatics Engineering graduate from Trunojoyo University.
+AI/ML Engineer focused on building LLM-powered products, AI agents, and ML services end to end.
 
-- 🧠 Fine-tuning LLMs (Unsloth, LoRA, GRPO) and building AI agents
-- ⚙️ Scalable AI services with REST API, RabbitMQ, Docker, and Kubernetes
-- 📰 NLP for news and social media: classification, sentiment, NER, harmful content detection
+- 🧠 Fine-tuning LLMs (LoRA, GRPO) and building AI agents
+- ⚙️ Serving models with FastAPI, RabbitMQ, Docker, and Kubernetes
+- 📰 NLP for news & social media: classification, sentiment, NER, harmful content detection
+- 🦀 Exploring Rust & Go for high-performance backends
 - 📍 Lamongan, Indonesia
 
 ## ▶ TECH STACK
@@ -24,6 +25,15 @@ AI/ML Engineer at **PT Mars Bumi Indonesia (Zentara)**. Informatics Engineering 
 ![Laravel](https://img.shields.io/badge/LARAVEL-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=0d1117)
 ![Django](https://img.shields.io/badge/DJANGO-092E20?style=for-the-badge&logo=django&logoColor=white&labelColor=0d1117)
 ![TensorFlow](https://img.shields.io/badge/TENSORFLOW-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white&labelColor=0d1117)
+![PyTorch](https://img.shields.io/badge/PYTORCH-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white&labelColor=0d1117)
+![Hugging Face](https://img.shields.io/badge/HUGGING%20FACE-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black&labelColor=0d1117)
+![LLM](https://img.shields.io/badge/LLM-412991?style=for-the-badge&logo=openai&logoColor=white&labelColor=0d1117)
+![LangChain](https://img.shields.io/badge/LANGCHAIN-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white&labelColor=0d1117)
+![FastAPI](https://img.shields.io/badge/FASTAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=0d1117)
+![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0d1117)
+![Redis](https://img.shields.io/badge/REDIS-DC382D?style=for-the-badge&logo=redis&logoColor=white&labelColor=0d1117)
+![Linux](https://img.shields.io/badge/LINUX-FCC624?style=for-the-badge&logo=linux&logoColor=black&labelColor=0d1117)
+![Git](https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white&labelColor=0d1117)
 ![Docker](https://img.shields.io/badge/DOCKER-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=0d1117)
 ![Kubernetes](https://img.shields.io/badge/KUBERNETES-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white&labelColor=0d1117)
 ![RabbitMQ](https://img.shields.io/badge/RABBITMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white&labelColor=0d1117)
@@ -35,8 +45,8 @@ AI/ML Engineer at **PT Mars Bumi Indonesia (Zentara)**. Informatics Engineering 
 
 <div align="center">
 
+<img height="180" src="./assets/languages-pie.svg" alt="Top languages by repo" />
 <img height="180" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
-<img height="180" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
 
 </div>
 
