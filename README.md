@@ -35,8 +35,7 @@ AI/ML Engineer at **PT Mars Bumi Indonesia (Zentara)**. Informatics Engineering 
 
 <div align="center">
 
-<img height="180" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
-<img height="180" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
+<img height="260" src="./assets/languages-bars.svg" alt="Languages by code percentage" />
 
 </div>
 
