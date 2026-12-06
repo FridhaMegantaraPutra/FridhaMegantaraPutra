@@ -19,3 +19,4 @@ jobs:
         with:
           USERNAME: FridhaMegantaraPutra
           EXCLUDE: ""
+          THEME: tokyonight
