@@ -14,24 +14,31 @@ jobs:
     env:
       BACKUP_REPO: ${{ github.repository_owner }}/commit-stats-backup
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Clone private backup repo
         env:
-          BACKUP_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN || secrets.METRICS_TOKEN }}
         run: |
-          git clone "https://x-access-token:${BACKUP_TOKEN}@github.com/${BACKUP_REPO}.git" backup
+          AUTH="$(printf '%s' "x-access-token:${BACKUP_TOKEN}" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" \
+            clone "https://github.com/${BACKUP_REPO}.git" backup
 
       - name: Generate snapshots (read-only)
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_TOKEN || secrets.METRICS_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
           STATS_OUT_DIR: backup/stats
         run: python3 .github/scripts/backup_stats.py
 
       - name: Commit & push to backup repo
         working-directory: backup
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN || secrets.METRICS_TOKEN }}
         run: |
+          AUTH="$(printf '%s' "x-access-token:${BACKUP_TOKEN}" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats
@@ -39,5 +46,5 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore(stats): backup commit stats $(date -u +%Y-%m-%d)"
-            git push
+            git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" push
           fi

@@ -12,11 +12,11 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Generate language pie chart (read-only)
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_TOKEN || secrets.METRICS_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python3 .github/scripts/language_pie.py
 

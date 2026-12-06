@@ -207,15 +207,15 @@ def collect():
         if full_name not in repo_map:
             try:
                 repo_map[full_name] = _request(f"{API}/repos/{full_name}")
-            except urllib.error.HTTPError as err:
-                print(f"warn: metadata {full_name}: {err}")
+            except urllib.error.HTTPError:
+                print("warn: skipped a repository (metadata unavailable)")
 
     repos = {}
     for full_name, meta in sorted(repo_map.items()):
         try:
             total, by_year, latest = authored_commits(full_name)
-        except Exception as err:  # noqa: BLE001 - keep going on a single repo
-            print(f"warn: commits {full_name}: {err}")
+        except Exception:  # noqa: BLE001 - keep going on a single repo
+            print("warn: skipped commit scan for one repository")
             total, by_year, latest = 0, {}, None
         repos[full_name] = {
             "full_name": full_name,
@@ -361,7 +361,7 @@ def main():
     print(
         f"Backed up {summary['repo_count']} repos / "
         f"{summary['total_contributions']} commits for {data['username']} "
-        f"(orgs: {', '.join(data['organizations']) or 'none'})"
+        f"({len(data['organizations'])} orgs)"
     )
 
 
