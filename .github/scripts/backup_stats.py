@@ -2,8 +2,8 @@
 """Non-destructive backup of GitHub commit/contribution statistics.
 
 Read-only against GitHub (GET + GraphQL queries only). Writes JSON snapshots
-into the local `stats/` folder so the history survives even if repository or
-organization access is lost later. Nothing on GitHub is modified or deleted.
+into STATS_OUT_DIR (default: ./stats) so the history survives even if private
+repository or organization access is lost later. Nothing on GitHub is modified.
 """
 
 import datetime as dt
@@ -42,21 +42,73 @@ def _request(url, *, method="GET", payload=None):
         return json.loads(body) if body else None
 
 
-def graphql(query, variables):
-    result = _request(GRAPHQL, method="POST", payload={"query": query, "variables": variables})
+def graphql(query, variables=None):
+    result = _request(GRAPHQL, method="POST", payload={"query": query, "variables": variables or {}})
     if result.get("errors"):
         raise RuntimeError(f"GraphQL error: {result['errors']}")
     return result["data"]
 
 
-def get_repo_meta(full_name):
-    try:
-        repo = _request(f"{API}/repos/{full_name}")
-    except urllib.error.HTTPError:
-        return None
+def list_repos(affiliation):
+    repos = []
+    page = 1
+    while True:
+        batch = _request(
+            f"{API}/user/repos?affiliation={affiliation}"
+            f"&per_page=100&page={page}&sort=pushed&direction=desc"
+        )
+        if not isinstance(batch, list) or not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return repos
+
+
+def authored_commits(full_name):
+    """Count commits authored by USERNAME, bucketed per year (REST, read-only)."""
+    total = 0
+    by_year = {}
+    latest = None
+    page = 1
+    while True:
+        try:
+            batch = _request(
+                f"{API}/repos/{full_name}/commits"
+                f"?author={urllib.parse.quote(USERNAME)}&per_page=100&page={page}"
+            )
+        except urllib.error.HTTPError as err:
+            if err.code in (404, 409, 451):
+                break
+            raise
+        if not isinstance(batch, list) or not batch:
+            break
+        for commit in batch:
+            info = commit.get("commit", {})
+            date = (info.get("author") or {}).get("date") or (info.get("committer") or {}).get("date")
+            year = date[:4] if date else "unknown"
+            by_year[year] = by_year.get(year, 0) + 1
+            total += 1
+            if latest is None:
+                latest = {
+                    "sha": commit.get("sha"),
+                    "date": date,
+                    "message": (info.get("message") or "").splitlines()[0][:200],
+                    "url": commit.get("html_url"),
+                }
+        if len(batch) < 100:
+            break
+        page += 1
+    return total, by_year, latest
+
+
+def repo_meta(repo):
+    owner = repo.get("owner") or {}
     return {
         "full_name": repo.get("full_name"),
         "url": repo.get("html_url"),
+        "owner": {"login": owner.get("login"), "type": owner.get("type")},
         "private": repo.get("private"),
         "fork": repo.get("fork"),
         "archived": repo.get("archived"),
@@ -72,122 +124,138 @@ def get_repo_meta(full_name):
     }
 
 
-def get_latest_authored_commit(full_name):
-    try:
-        commits = _request(
-            f"{API}/repos/{full_name}/commits"
-            f"?author={urllib.parse.quote(USERNAME)}&per_page=1"
-        )
-    except urllib.error.HTTPError:
-        return None
-    if not commits:
-        return None
-    commit = commits[0]
-    info = commit.get("commit", {})
-    return {
-        "sha": commit.get("sha"),
-        "date": info.get("author", {}).get("date"),
-        "message": (info.get("message") or "").splitlines()[0][:200],
-        "url": commit.get("html_url"),
-    }
+def contribution_yearly(created_at):
+    """Best-effort PR/issue/review totals per year from the contribution graph."""
+    created = dt.datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    current_year = dt.datetime.now(dt.timezone.utc).year
+    rows = []
+    for year in range(created.year, current_year + 1):
+        try:
+            data = graphql(
+                """
+                query($from: DateTime!, $to: DateTime!) {
+                  viewer {
+                    contributionsCollection(from: $from, to: $to) {
+                      totalPullRequestContributions
+                      totalIssueContributions
+                      totalPullRequestReviewContributions
+                    }
+                  }
+                }
+                """,
+                {"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"},
+            )["viewer"]["contributionsCollection"]
+            rows.append(
+                {
+                    "year": year,
+                    "pull_requests": data["totalPullRequestContributions"],
+                    "issues": data["totalIssueContributions"],
+                    "reviews": data["totalPullRequestReviewContributions"],
+                }
+            )
+        except Exception as err:  # noqa: BLE001 - best effort only
+            print(f"warn: yearly contribution query {year}: {err}")
+    return rows
+
+
+def discover_via_contributions(created_at):
+    """Repo names the user contributed to (catches external repos too)."""
+    created = dt.datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    current_year = dt.datetime.now(dt.timezone.utc).year
+    found = set()
+    for year in range(created.year, current_year + 1):
+        try:
+            data = graphql(
+                """
+                query($from: DateTime!, $to: DateTime!) {
+                  viewer {
+                    contributionsCollection(from: $from, to: $to) {
+                      commitContributionsByRepository(maxRepositories: 100) {
+                        repository { nameWithOwner }
+                      }
+                    }
+                  }
+                }
+                """,
+                {"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"},
+            )["viewer"]["contributionsCollection"]
+            for entry in data["commitContributionsByRepository"]:
+                found.add(entry["repository"]["nameWithOwner"])
+        except Exception as err:  # noqa: BLE001 - best effort only
+            print(f"warn: discovery query {year}: {err}")
+    return found
 
 
 def collect():
-    viewer = graphql(
-        """
-        query {
-          viewer {
-            login
-            createdAt
-            organizations(first: 100) { nodes { login } }
-          }
-        }
-        """,
-        {},
-    )["viewer"]
-
-    login = viewer["login"]
     global USERNAME
+    viewer = graphql(
+        "query { viewer { login createdAt } }",
+    )["viewer"]
+    login = viewer["login"]
     if not USERNAME:
         USERNAME = login
-    orgs = {node["login"].lower() for node in viewer["organizations"]["nodes"]}
-    created = dt.datetime.fromisoformat(viewer["createdAt"].replace("Z", "+00:00"))
-    current_year = dt.datetime.now(dt.timezone.utc).year
 
-    contributions = {}
-    yearly = []
-    for year in range(created.year, current_year + 1):
-        data = graphql(
-            """
-            query($from: DateTime!, $to: DateTime!) {
-              viewer {
-                contributionsCollection(from: $from, to: $to) {
-                  totalCommitContributions
-                  totalPullRequestContributions
-                  totalIssueContributions
-                  totalPullRequestReviewContributions
-                  commitContributionsByRepository(maxRepositories: 100) {
-                    repository { nameWithOwner }
-                    contributions { totalCount }
-                  }
-                }
-              }
-            }
-            """,
-            {
-                "from": f"{year}-01-01T00:00:00Z",
-                "to": f"{year}-12-31T23:59:59Z",
-            },
-        )["viewer"]["contributionsCollection"]
+    repo_map = {}
+    for affiliation in ("owner", "organization_member"):
+        try:
+            for repo in list_repos(affiliation):
+                repo_map[repo["full_name"]] = repo
+        except urllib.error.HTTPError as err:
+            print(f"warn: list repos ({affiliation}): {err}")
 
-        yearly.append(
-            {
-                "year": year,
-                "commits": data["totalCommitContributions"],
-                "pull_requests": data["totalPullRequestContributions"],
-                "issues": data["totalIssueContributions"],
-                "reviews": data["totalPullRequestReviewContributions"],
-            }
-        )
-
-        for entry in data["commitContributionsByRepository"]:
-            full_name = entry["repository"]["nameWithOwner"]
-            bucket = contributions.setdefault(
-                full_name, {"full_name": full_name, "by_year": {}, OWNER_TOTAL: 0}
-            )
-            count = entry["contributions"]["totalCount"]
-            bucket["by_year"][str(year)] = count
-            bucket[OWNER_TOTAL] += count
+    for full_name in discover_via_contributions(viewer["createdAt"]):
+        if full_name not in repo_map:
+            try:
+                repo_map[full_name] = _request(f"{API}/repos/{full_name}")
+            except urllib.error.HTTPError as err:
+                print(f"warn: metadata {full_name}: {err}")
 
     repos = {}
-    for full_name in sorted(contributions):
-        entry = contributions[full_name]
-        meta = get_repo_meta(full_name)
-        latest = get_latest_authored_commit(full_name)
+    for full_name, meta in sorted(repo_map.items()):
+        try:
+            total, by_year, latest = authored_commits(full_name)
+        except Exception as err:  # noqa: BLE001 - keep going on a single repo
+            print(f"warn: commits {full_name}: {err}")
+            total, by_year, latest = 0, {}, None
         repos[full_name] = {
             "full_name": full_name,
-            OWNER_TOTAL: entry[OWNER_TOTAL],
-            "contributions_by_year": entry["by_year"],
+            OWNER_TOTAL: total,
+            "contributions_by_year": by_year,
             "latest_authored_commit": latest,
-            "repo": meta,
+            "repo": repo_meta(meta or {}),
         }
 
     grouped = {}
     for full_name, data in repos.items():
         owner = full_name.split("/", 1)[0]
+        owner_type = ((data.get("repo") or {}).get("owner") or {}).get("type")
         if owner.lower() == login.lower():
             category = "personal"
-        elif owner.lower() in orgs:
+        elif owner_type == "Organization":
             category = "organizations"
         else:
             category = "external"
         grouped.setdefault(category, {}).setdefault(owner.lower(), {})[full_name] = data
 
+    commits_by_year = {}
+    for data in repos.values():
+        for year, count in data["contributions_by_year"].items():
+            commits_by_year[year] = commits_by_year.get(year, 0) + count
+
+    yearly = {row["year"]: row for row in contribution_yearly(viewer["createdAt"])}
+    for year, count in commits_by_year.items():
+        if year.isdigit():
+            yearly.setdefault(
+                int(year),
+                {"year": int(year), "pull_requests": 0, "issues": 0, "reviews": 0},
+            )
+            yearly[int(year)]["commits"] = count
+
     return {
         "username": login,
-        "organizations": sorted(orgs),
+        "organizations": sorted(grouped.get("organizations", {}).keys()),
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "yearly_contributions": yearly,
+        "yearly_contributions": [yearly[y] for y in sorted(yearly)],
         "repositories": repos,
         "grouped": grouped,
     }
@@ -204,7 +272,6 @@ def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is required")
     data = collect()
-    login = data["username"].lower()
 
     for category, owners in data["grouped"].items():
         for owner, repos in owners.items():
@@ -241,7 +308,8 @@ def main():
 
     print(
         f"Backed up {summary['repo_count']} repos / "
-        f"{summary['total_contributions']} contributions for {data['username']}"
+        f"{summary['total_contributions']} commits for {data['username']} "
+        f"(orgs: {', '.join(data['organizations']) or 'none'})"
     )
 
 
