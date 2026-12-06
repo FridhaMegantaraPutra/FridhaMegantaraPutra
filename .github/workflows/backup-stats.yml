@@ -1,0 +1,43 @@
+name: Backup Commit Stats
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      BACKUP_REPO: ${{ github.repository_owner }}/commit-stats-backup
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone private backup repo
+        env:
+          BACKUP_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          git clone "https://x-access-token:${BACKUP_TOKEN}@github.com/${BACKUP_REPO}.git" backup
+
+      - name: Generate snapshots (read-only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          STATS_OUT_DIR: backup/stats
+        run: python3 .github/scripts/backup_stats.py
+
+      - name: Commit & push to backup repo
+        working-directory: backup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(stats): backup commit stats $(date -u +%Y-%m-%d)"
+            git push
+          fi
