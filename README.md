@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=14&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=700&height=50&lines=FRIDHA+MEGANTARA+PUTRA;AI%2FML+ENGINEER;BUILDING+COOL+STUFF">
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=14&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=700&height=50&lines=FRIDHA+MEGANTARA+PUTRA;AI%2FML+ENGINEER;LLM+%C2%B7+AGENTS+%C2%B7+MLOPS">
 
 </div>
 
 ## ▶ ABOUT
 
-AI/ML Engineer di **PT Mars Bumi Indonesia (Zentara)**. Lulusan Teknik Informatika Universitas Trunojoyo.
-Fokus saat ini: LLM fine-tuning (Unsloth, LoRA, GRPO), AI agents, dan MLOps.
+AI/ML Engineer at **PT Mars Bumi Indonesia (Zentara)**. Informatics Engineering graduate from Trunojoyo University.
 
-- 🔭 Scalable AI services: REST API, RabbitMQ, Docker, Kubernetes
-- 🧠 NLP berita & media sosial: klasifikasi, sentimen, NER, deteksi konten berbahaya
+- 🧠 Fine-tuning LLMs (Unsloth, LoRA, GRPO) and building AI agents
+- ⚙️ Scalable AI services with REST API, RabbitMQ, Docker, and Kubernetes
+- 📰 NLP for news and social media: classification, sentiment, NER, harmful content detection
 - 📍 Lamongan, Indonesia
 
 ## ▶ TECH STACK
@@ -18,6 +18,8 @@ Fokus saat ini: LLM fine-tuning (Unsloth, LoRA, GRPO), AI agents, dan MLOps.
 <div align="center">
 
 ![Python](https://img.shields.io/badge/PYTHON-36BCF7?style=for-the-badge&logo=python&logoColor=white&labelColor=0d1117)
+![Go](https://img.shields.io/badge/GO-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=0d1117)
+![Rust](https://img.shields.io/badge/RUST-CE412B?style=for-the-badge&logo=rust&logoColor=white&labelColor=0d1117)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white&labelColor=0d1117)
 ![Laravel](https://img.shields.io/badge/LARAVEL-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=0d1117)
 ![Django](https://img.shields.io/badge/DJANGO-092E20?style=for-the-badge&logo=django&logoColor=white&labelColor=0d1117)
@@ -33,8 +35,8 @@ Fokus saat ini: LLM fine-tuning (Unsloth, LoRA, GRPO), AI agents, dan MLOps.
 
 <div align="center">
 
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FridhaMegantaraPutra&layout=compact&hide_border=true&bg_color=0d1117&title_color=36BCF7&text_color=c9d1d9&langs_count=8" />
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=FridhaMegantaraPutra&show_icons=true&hide_border=true&bg_color=0d1117&title_color=36BCF7&icon_color=36BCF7&text_color=c9d1d9" />
+<img height="180" src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" />
+<img height="180" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
 
 </div>
 
