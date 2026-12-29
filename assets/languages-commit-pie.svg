@@ -2,20 +2,20 @@
 <style>.t{fill:#70a5fd;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:18px;font-weight:700}.s{fill:#9aa5ce;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:11px}.l{fill:#c0caf5;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:11.5px}.c{fill:#c0caf5;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700}.cs{fill:#9aa5ce;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:10px}</style>
 <rect x="1" y="1" width="498" height="228" rx="10" fill="#1a1b26"/>
 <text class="t" x="24" y="34">Top Languages by Commit</text>
-<text class="s" x="24" y="52">841 commits · by primary language</text>
+<text class="s" x="24" y="52">842 commits · by primary language</text>
 <circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#24283b" stroke-width="22"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3572A5" stroke-width="22" stroke-dasharray="102.115 218.328" stroke-dashoffset="-0.000" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f1e05a" stroke-width="22" stroke-dasharray="60.202 260.240" stroke-dashoffset="-102.115" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3178c6" stroke-width="22" stroke-dasharray="51.819 268.623" stroke-dashoffset="-162.317" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="35.435 285.007" stroke-dashoffset="-214.136" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#563d7c" stroke-width="22" stroke-dasharray="21.718 298.724" stroke-dashoffset="-249.572" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f7523f" stroke-width="22" stroke-dasharray="15.622 304.820" stroke-dashoffset="-271.290" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#DA5B0B" stroke-width="22" stroke-dasharray="13.336 307.107" stroke-dashoffset="-286.912" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#00ADD8" stroke-width="22" stroke-dasharray="10.669 309.774" stroke-dashoffset="-300.248" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#dea584" stroke-width="22" stroke-dasharray="7.621 312.822" stroke-dashoffset="-310.917" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#4F5D95" stroke-width="22" stroke-dasharray="1.524 318.918" stroke-dashoffset="-318.537" transform="rotate(-90 112 142.0)"/>
-<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#36BCF7" stroke-width="22" stroke-dasharray="0.381 320.061" stroke-dashoffset="-320.061" transform="rotate(-90 112 142.0)"/>
-<text class="c" x="112" y="140.0" text-anchor="middle">841</text>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3572A5" stroke-width="22" stroke-dasharray="101.994 218.449" stroke-dashoffset="-0.000" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f1e05a" stroke-width="22" stroke-dasharray="60.511 259.931" stroke-dashoffset="-101.994" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#3178c6" stroke-width="22" stroke-dasharray="51.758 268.685" stroke-dashoffset="-162.505" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="35.393 285.049" stroke-dashoffset="-214.263" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#563d7c" stroke-width="22" stroke-dasharray="21.693 298.750" stroke-dashoffset="-249.656" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#f7523f" stroke-width="22" stroke-dasharray="15.603 304.839" stroke-dashoffset="-271.349" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#DA5B0B" stroke-width="22" stroke-dasharray="13.320 307.122" stroke-dashoffset="-286.952" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#00ADD8" stroke-width="22" stroke-dasharray="10.656 309.786" stroke-dashoffset="-300.272" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#dea584" stroke-width="22" stroke-dasharray="7.611 312.831" stroke-dashoffset="-310.928" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#4F5D95" stroke-width="22" stroke-dasharray="1.522 318.920" stroke-dashoffset="-318.540" transform="rotate(-90 112 142.0)"/>
+<circle cx="112" cy="142.0" r="51.0" fill="none" stroke="#36BCF7" stroke-width="22" stroke-dasharray="0.381 320.062" stroke-dashoffset="-320.062" transform="rotate(-90 112 142.0)"/>
+<text class="c" x="112" y="140.0" text-anchor="middle">842</text>
 <text class="cs" x="112" y="156.0" text-anchor="middle">commits</text>
 <rect x="210.0" y="69.0" width="9" height="9" rx="2" fill="#3572A5"/>
 <text class="l" x="224.0" y="78.0">Python <tspan fill="#9aa5ce">32%</tspan></text>
